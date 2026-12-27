@@ -19,7 +19,7 @@ This plugin comes with the full MakeBox connection to GoHighLevel, the same tool
 2. Show [all areas](../../references/all-areas.md) with a request to try for each. If this app can show an HTML artifact or an inline visual, use [assets/all-tools.html](../../assets/all-tools.html) the way [the window](../../references/window.md) says: keep its data and translate the texts if the person writes in another language. Otherwise give a short list by group.
 3. Give the page with all plugins: https://makebox.ai/gohighlevel-plugins
 
-Prices, limits and the current plan are on the account page, https://mcp.makebox.ai/account/. Do not name amounts from memory. No CRM yet, changing or cancelling the plan, or how to install: skill `account-and-setup`.
+Prices, limits and the current plan are on the account page: https://mcp.makebox.ai/account/hvac/ for an HVAC plan, https://mcp.makebox.ai/account/ with their own GoHighLevel. Do not name amounts from memory. No CRM yet, changing or cancelling the plan, or how to install: skill `account-and-setup`.
 
 ## They ask for work in another area
 

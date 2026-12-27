@@ -75,12 +75,12 @@ The connection can also send, change and delete in other areas. Claude is told t
 
 A MakeBox account with your GoHighLevel location connected. Without it Claude can sort pasted requests, write estimates from your prices, and prepare messages and a weekly summary, ready to copy.
 
-Sign in once: in Claude open Customize, Connectors, makebox-ghl, Connect. In Claude Code use `/mcp`, choose `makebox-ghl`, then Authenticate. Signing in does not start a plan; working with your CRM needs one. Then connect your location in your account with its Location ID and a Private Integration Token. Enter the token only there, never in the chat. Your account, plan and limits: https://mcp.makebox.ai/account/
+Sign in once: in Claude open Customize, Connectors, makebox-ghl, Connect. In Claude Code use `/mcp`, choose `makebox-ghl`, then Authenticate. Signing in does not start a plan; working with your CRM needs one. Then connect your location in your account with its Location ID and a Private Integration Token. Enter the token only there, never in the chat. Your HVAC account and plan: https://mcp.makebox.ai/account/hvac/. With your own GoHighLevel: https://mcp.makebox.ai/account/
 
 ## Account, plan and CRM
 
-- **No CRM yet?** You can open your own GoHighLevel account with HighLevel, or take MakeBox CRM, a ready CRM built on HighLevel. Both ways side by side: https://makebox.ai/gohighlevel-plugins#new-crm. The CRM and the MakeBox plan that connects it to Claude are paid separately. MakeBox may earn a commission if you open HighLevel through the link there.
-- **Change or cancel your MakeBox plan, card and invoices:** Plans & billing in your account, https://mcp.makebox.ai/account/#plans. A cancelled plan works until the end of the paid month. Removing the plugin does not cancel it. MakeBox CRM is a separate subscription, managed at https://portal.makebox.ai/
+- **No CRM yet?** Take an HVAC plan from MakeBox, HVAC Essentials or HVAC AI Front Desk: a CRM built on HighLevel with the HVAC setup prepared. What each has and what it costs: https://makebox.ai/hvac-crm. Or open your own GoHighLevel account with HighLevel; both ways side by side: https://makebox.ai/gohighlevel-plugins#new-crm. The CRM and the MakeBox connector to Claude are two subscriptions. MakeBox may earn a commission if you open HighLevel through the link there.
+- **Change or cancel, card and invoices:** with an HVAC plan, My plan in the HVAC account, https://mcp.makebox.ai/account/hvac/#plans. It shows the CRM and the connector, each with its own button. With your own GoHighLevel, Plans & billing, https://mcp.makebox.ai/account/#plans. A cancelled plan works until the end of the paid month, a CRM cancelled in its free days until they end. Removing the plugin does not cancel anything.
 - **Codex and ChatGPT:** the plugin is made for Claude, and the same connection works in other assistants. The steps are in your account under Connect: https://mcp.makebox.ai/account/#connect?step=2
 - **Or just ask:** "I have no CRM yet, what do I need?" or "How do I change my plan?"
 

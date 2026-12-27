@@ -41,7 +41,7 @@ All arrive switched off, in the folder "HVAC by MakeBox". **Before one is switch
 | 8. Maintenance plan renewal | Company name, Office phone |
 | 9. Missed visit | Company name, Office phone, Booking link |
 
-New request, Estimate follow-up, Maintenance plan renewal and Missed visit also write to the office, at the email in Settings, Business Profile, and add a task. A task for a customer without an assigned person may be skipped; the email still comes.
+New request, Estimate follow-up, Maintenance plan renewal and Missed visit also write to the office, at the email in Settings, Business Profile, and add a task. If that email is empty, the notice is skipped. A task for a customer without an assigned person may be skipped too. Until the company's own sending domain is connected (Settings, Email Services), emails can land in spam: the owner looks there after the first test.
 
 Three helpers come with them, also switched off. They send nothing, and the others need them:
 

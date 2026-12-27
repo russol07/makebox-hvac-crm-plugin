@@ -13,7 +13,7 @@ Say it once per conversation. After they say they signed in, check once with `ge
 
 A refusal is an ordinary answer with `done: false`, an `error` code and a `message`. It means nothing was changed. Do not retry the same call and do not look for another tool to get around it. Tell the person in plain words what the message says, give the link from `nextStep` if there is one, and finish what needs no tool.
 
-- `plan_required`, `payment_failed`, `seat_required`: the account page shows the plan and what to do. https://mcp.makebox.ai/account/#plans
+- `plan_required`, `payment_failed`, `seat_required`: the account page shows the plan and what to do. HVAC plan, or no CRM yet: https://mcp.makebox.ai/account/hvac/#plans. Their own GoHighLevel: https://mcp.makebox.ai/account/#plans
 - `location_required`, `not_connected`, `location_not_selected`, `location_unavailable`: a GoHighLevel location has to be connected or chosen in the account page. The person enters the Location ID and the Private Integration Token there, never in this chat. If they paste a token here, do not repeat it or use it; ask them to replace it in GoHighLevel.
 - They have no GoHighLevel location at all, or ask about their plan, payment or installing: use the skill `account-and-setup`.
 - `ghl_401` or `ghl_403` with `missing_permissions`: the location's private integration lacks a permission. Name it and pass on the steps from the message.
