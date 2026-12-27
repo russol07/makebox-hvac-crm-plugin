@@ -1,0 +1,578 @@
+<!doctype html>
+<meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>HVAC CRM</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --a: #0b4f8a;
+    --bg: light-dark(#fff, #1c1c1b);
+    --ink: light-dark(#1a1917, #f2f1ee);
+    --mute: light-dark(#66635d, #b3b0a9);
+    --line: light-dark(#e3e0d9, #3b3a38);
+    --soft: light-dark(#f7f6f3, #282726);
+    --d: light-dark(#0b4f8a, #8cc8ff);
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font:
+      15px/1.5 system-ui,
+      sans-serif;
+  }
+  main {
+    max-width: 760px;
+    margin: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  h1 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  h2 {
+    font-size: 15px;
+    line-height: 1.35;
+    margin: 0;
+  }
+  p {
+    margin: 0;
+  }
+  .m {
+    color: var(--mute);
+    font-size: 14px;
+  }
+  .r {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  button {
+    font:
+      600 15px system-ui,
+      sans-serif;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  button.go {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  button[aria-pressed="true"] {
+    border-color: var(--d);
+    box-shadow: inset 0 0 0 1px var(--d);
+  }
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid var(--d);
+    outline-offset: 2px;
+  }
+  .t {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 14px;
+  }
+  .t b {
+    font-weight: 500;
+    color: var(--mute);
+    font-size: 12px;
+    margin-left: 6px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 90px;
+    margin-top: 12px;
+    padding: 10px;
+    font:
+      14px/1.5 system-ui,
+      sans-serif;
+    color: inherit;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .bd {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .cl {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px;
+    min-width: 0;
+  }
+  .cl h2 {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .cl h2 span {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--mute);
+  }
+  .w {
+    margin-top: 9px;
+  }
+  .w > p {
+    font-size: 12px;
+    color: var(--mute);
+    line-height: 1.3;
+    margin-bottom: 3px;
+  }
+  .k {
+    display: block;
+    width: 100%;
+    min-height: 62px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .k b {
+    display: block;
+    font-weight: 600;
+  }
+  .k span {
+    font-size: 13px;
+  }
+  .visit {
+    background: light-dark(#0b4f8a, #14497a);
+    color: #fff;
+  }
+  .wait {
+    border: 2px solid var(--d);
+    background: var(--bg);
+  }
+  .block {
+    color: var(--mute);
+    background: repeating-linear-gradient(135deg, var(--line) 0 5px, var(--soft) 5px 11px);
+  }
+  .block b {
+    display: inline;
+    background: var(--soft);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  button.free {
+    border: 1px dashed var(--d);
+    color: var(--d);
+    font-weight: 500;
+    font-size: 14px;
+  }
+  button.plan {
+    border: 2px solid var(--ink);
+    background: var(--soft);
+  }
+  #rq {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .q {
+    padding: 9px 12px;
+    text-align: left;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .q b {
+    display: block;
+    font-weight: 600;
+  }
+  .q i {
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--d);
+  }
+  .q span {
+    display: block;
+    color: var(--mute);
+    font-size: 13px;
+  }
+  .sec {
+    margin-top: 18px;
+  }
+  @media (min-width: 601px) {
+    .bd {
+      grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    }
+  }
+  #nx {
+    margin-top: 18px;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  #nx p {
+    font-weight: 600;
+    font-size: 14px;
+  }
+  #nx div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  #nx button {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: left;
+    padding: 8px 14px;
+    border-radius: 12px 12px 12px 4px;
+    background: var(--soft);
+  }
+</style>
+<main>
+  <h1 id="ti"></h1>
+  <p class="m" id="su"></p>
+  <h2 class="sec" id="rt"></h2>
+  <p class="m" id="hp" aria-live="polite"></p>
+  <div id="rq" role="group"></div>
+  <div class="bd" id="bd"></div>
+  <div class="r" id="act"></div>
+  <p class="m" id="say" role="status" style="margin-top: 10px"></p>
+</main>
+<script>
+  {
+    const D = /*DATA*/ {
+      "title": "Tuesday, 12 January 2027",
+      "summary": "6 visits, 3 technicians, 3 requests without a time. Eastern time.",
+      "day": "2027-01-12",
+      "windows": ["8 to 10 am", "11 am to 1 pm", "2 to 4 pm"],
+      "techs": [
+        {
+          "id": "user1",
+          "name": "Ben O."
+        },
+        {
+          "id": "user2",
+          "name": "Rita L."
+        },
+        {
+          "id": "user3",
+          "name": "Sam K."
+        }
+      ],
+      "visits": [
+        {
+          "id": "ev1",
+          "tech": "user1",
+          "w": 0,
+          "name": "Ivy Tran",
+          "job": "No heat, furnace",
+          "town": "Oak Hill",
+          "status": "confirmed"
+        },
+        {
+          "id": "ev2",
+          "tech": "user1",
+          "w": 2,
+          "name": "Jon Park",
+          "job": "Fall heating check",
+          "town": "Oak Hill",
+          "status": "new"
+        },
+        {
+          "id": "ev3",
+          "tech": "user2",
+          "w": 0,
+          "name": "Lena Fox",
+          "job": "Estimate, heat pump",
+          "town": "Riverside",
+          "status": "confirmed"
+        },
+        {
+          "id": "ev4",
+          "tech": "user2",
+          "w": 1,
+          "name": "Paul Meyer",
+          "job": "Thermostat problem",
+          "town": "Riverside",
+          "status": "confirmed"
+        },
+        {
+          "id": "ev5",
+          "tech": "user3",
+          "w": 1,
+          "name": "Nina Sato",
+          "job": "Boiler, water on floor",
+          "town": "Lakeview",
+          "status": "confirmed"
+        },
+        {
+          "id": "ev6",
+          "tech": "user3",
+          "w": 2,
+          "name": "Omar Haddad",
+          "job": "Heating check",
+          "town": "Lakeview",
+          "status": "new"
+        }
+      ],
+      "blocks": [
+        {
+          "tech": "user3",
+          "w": 0,
+          "name": "Training"
+        }
+      ],
+      "requests": [
+        {
+          "id": "cont7",
+          "name": "Rosa Diaz",
+          "job": "No heat since Monday",
+          "town": "Oak Hill",
+          "priority": "today"
+        },
+        {
+          "id": "cont8",
+          "name": "Gus Lind",
+          "job": "Noisy mini-split",
+          "town": "Riverside",
+          "priority": "standard"
+        },
+        {
+          "id": "cont9",
+          "name": "Ada North",
+          "job": "Estimate, new furnace",
+          "town": "Lakeview",
+          "priority": "standard"
+        }
+      ],
+      "labels": {
+        "next": "Ask next",
+        "note": "Nothing in your CRM changes until you confirm in the chat.",
+        "sent": "Your choice is in the message box. Send it to continue.",
+        "copied": "Copied. Paste it into the chat.",
+        "copyThis": "Copy this text into the chat.",
+        "requests": "Requests without a time",
+        "pick": "Pick a request, then tap a free window.",
+        "place": "Now tap a free window for",
+        "allPlaced": "Every request has a window.",
+        "noRequests": "No open requests.",
+        "free": "Free",
+        "put": "Put here",
+        "confirmed": "confirmed",
+        "new": "not confirmed",
+        "today": "Same day",
+        "standard": "Standard",
+        "visits": "visits",
+        "planned": "planned, tap to undo",
+        "use": "Use this plan",
+        "nothing": "Pick a request and a free window first.",
+        "plan": "Plan for"
+      },
+      "next": [
+        "Book Rosa Diaz for no heat, first free window tomorrow.",
+        "Which estimates have no answer yet?",
+        "What else can you do in my GoHighLevel?"
+      ]
+    } /*END*/;
+    const $ = (s) => document.querySelector(s),
+      el = (t, c, x) => {
+        const e = document.createElement(t);
+        if (c) e.className = c;
+        if (x != null) e.textContent = x;
+        return e;
+      },
+      n = (v) => (v == null ? "-" : Number(v).toLocaleString());
+    const send = async (t, only) => {
+      const s = $("#say");
+      if (!only && typeof sendPrompt === "function") {
+        sendPrompt(t);
+        s.textContent = D.labels.sent;
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(t);
+        s.textContent = D.labels.copied;
+      } catch {
+        let a = $("#cp");
+        if (!a) {
+          a = el("textarea");
+          a.id = "cp";
+          a.setAttribute("aria-label", D.labels.copyThis);
+          s.after(a);
+        }
+        a.value = t;
+        a.select();
+        s.textContent = D.labels.copyThis;
+      }
+    };
+    const btn = (x, f, go) => {
+      const b = el("button", go ? "go" : "", x);
+      b.type = "button";
+      b.onclick = f;
+      return b;
+    };
+    const L = D.labels,
+      plan = {};
+    let q = null;
+    const key = (t, w) => t + "|" + w,
+      R = D.requests || [],
+      un = () => R.filter((r) => !Object.values(plan).includes(r.id)),
+      rq = (i) => R.find((r) => r.id === i);
+    $("#ti").textContent = D.title;
+    $("#su").textContent = D.summary;
+    $("#rt").textContent = L.requests;
+    $("#bd").style.setProperty("--n", Math.max(1, Math.min(4, D.techs.length)));
+    const go = btn(
+      L.use,
+      () => {
+        const P = Object.entries(plan);
+        P.length
+          ? send(
+              L.plan +
+                " " +
+                D.title +
+                " (" +
+                D.day +
+                ")\n" +
+                P.map(([k, i]) => {
+                  const [t, w] = k.split("|"),
+                    r = rq(i),
+                    n = D.techs.find((x) => x.id === t);
+                  return (
+                    r.name +
+                    " [" +
+                    r.id +
+                    "], " +
+                    (r.job || "-") +
+                    ": " +
+                    D.windows[w] +
+                    ", " +
+                    n.name +
+                    " [" +
+                    n.id +
+                    "]"
+                  );
+                }).join("\n")
+            )
+          : ($("#say").textContent = L.nothing);
+      },
+      1
+    );
+    const cell = (c, h, s, x) => {
+        const e = el("div", "k " + c);
+        e.append(el("b", "", h || "-"));
+        if (s) e.append(el("span", "", s));
+        if (x) e.append(el("span", "", x));
+        return e;
+      },
+      foc = (s) => document.querySelector(s)?.focus({ preventScroll: true });
+    const draw = () => {
+      const U = un();
+      if (!U.some((r) => r.id === q)) q = U[0]?.id || null;
+      const c = rq(q);
+      $("#hp").textContent = !R.length ? L.noRequests : c ? L.place + " " + c.name + "." : L.allPlaced;
+      $("#rq").replaceChildren(
+        ...U.map((r) => {
+          const b = btn("", () => {
+            q = r.id;
+            draw();
+            foc(".q[aria-pressed=true]");
+          });
+          b.className = "q";
+          b.setAttribute("aria-pressed", q === r.id);
+          b.append(
+            el("i", "", L[r.priority] || r.priority || ""),
+            el("b", "", r.name),
+            el("span", "", [r.job, r.town].filter(Boolean).join(" · "))
+          );
+          return b;
+        })
+      );
+      $("#bd").replaceChildren(
+        ...D.techs.map((t) => {
+          const o = el("div", "cl"),
+            V = (D.visits || []).filter((v) => v.tech === t.id),
+            h = el("h2", "", t.name);
+          h.append(el("span", "", V.length + " " + L.visits));
+          o.append(h);
+          D.windows.forEach((w, i) => {
+            const b = el("div", "w"),
+              v = V.filter((v) => v.w === i),
+              x = (D.blocks || []).find((x) => x.tech === t.id && x.w === i),
+              k = key(t.id, i);
+            b.append(el("p", "", w));
+            if (v.length)
+              v.forEach((v) =>
+                b.append(
+                  cell(
+                    v.status === "confirmed" ? "visit" : "wait",
+                    v.name,
+                    [v.job, v.town].filter(Boolean).join(" · "),
+                    v.status === "confirmed" ? "" : " · " + (L[v.status] || v.status || "-")
+                  )
+                )
+              );
+            else if (x) b.append(cell("block", x.name));
+            else if (plan[k]) {
+              const r = rq(plan[k]),
+                e = btn("", () => {
+                  q = plan[k];
+                  delete plan[k];
+                  draw();
+                  foc(".q[aria-pressed=true]");
+                });
+              e.className = "k plan";
+              e.append(el("b", "", r.name), el("span", "", L.planned));
+              b.append(e);
+            } else if (c) {
+              const e = btn(L.put, () => {
+                plan[k] = q;
+                q = null;
+                draw();
+                foc(".plan");
+              });
+              e.className = "k free";
+              e.setAttribute("aria-label", L.put + ": " + c.name + ", " + t.name + ", " + w);
+              b.append(e);
+            } else b.append(cell("", L.free));
+            o.append(b);
+          });
+          return o;
+        })
+      );
+    };
+    $("#act").append(go);
+    draw();
+    $("#say").textContent = D.labels.note;
+    {
+      const N = (D.next || []).filter(Boolean).slice(0, 4);
+      if (N.length) {
+        const x = el("div"),
+          r = el("div");
+        x.id = "nx";
+        N.forEach((t) => r.append(btn(t, () => send(t))));
+        x.append(el("p", "", D.labels.next), r);
+        $("main").append(x);
+      }
+    }
+  }
+</script>
