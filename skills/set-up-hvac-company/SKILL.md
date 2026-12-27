@@ -19,7 +19,7 @@ A short checklist: ready, to fill in, missing. Then only the next round, with **
 
 1. **Company:** name, office phone, service area, time zone, cancellation hours, what callers should do after hours.
 2. **Visits:** technicians, working days, arrival windows, which services, their own prices or "price after a visit".
-3. **Links:** booking, maintenance booking, reviews.
+3. **Links:** booking, maintenance booking, reviews, and their own privacy and terms pages.
 4. **Customers:** fields, pipelines and tags that are missing.
 5. **Automations:** which are on, which are drafts, in which order to switch them on. Right under them always stand these two sentences: "A draft sends nothing; only you switch it on, in Automation, after a test to yourself. Texts in the United States need a registered number; until then use email."
 
@@ -36,15 +36,15 @@ Read each list again and tick off what you see there.
 
 ## Automations
 
-You do not switch them on here. Say for each what it sends and when, and that the owner opens it in Automation, sends a test to themselves, and publishes it. Order: visit confirmation, reminders, new request and missed visit first; estimates and reviews some days later; seasonal reminders and plan renewals last, after somebody looked at the list of customers.
+You do not switch them on here. Say for each what it sends and when, and that the owner opens it in Automation, sends a test to themselves, and publishes it. First come its texts and helpers, both listed in [the setup](../../references/trade-setup.md). Order: visit confirmation, reminders, new request and missed visit first; estimates and reviews some days later; seasonal reminders and plan renewals last, after somebody looked at the list of customers.
 
-Before an old customer list is imported, seasonal reminders and renewals have to be off, or everybody gets a message at once.
+Before a customer list is imported, seasonal reminders and renewals are off, or everybody gets a message at once.
 
-Texts, calls and AI minutes are billed by use, apart from the plan. The pages of the account show the amounts.
+Texts, calls and AI minutes are billed by use, apart from the plan.
 
 ## Safety text
 
-Check that the request form and the booking page carry the safety line from [safety](../../references/trade-safety.md). You cannot see these pages from here: give the text and tell the person to check both pages.
+Check that the request form and the booking page carry the safety line from [safety](../../references/trade-safety.md). You cannot see them from here: give the text and tell the person to check both.
 
 Say "done" only when a read after the change shows it. Accepted but not shown there: say "accepted, not confirmed yet".
 
